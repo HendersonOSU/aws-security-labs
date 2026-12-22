@@ -1,0 +1,22 @@
+{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Sid": "ReadOnlyIamAudit",
+            "Effect": "Allow",
+            "Action": [
+                "iam:GetUser",
+                "iam:ListUsers",
+                "iam:ListMFADevices",
+                "iam:GetAccountSummary"
+            ],
+            "Resource": "*"
+        },
+        {
+            "Sid": "DenyAccountSummary",
+            "Effect": "Deny",
+            "Action": "iam:GetAccountSummary",
+            "Resource": "*"
+        }
+    ]
+}
